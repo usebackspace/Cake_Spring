@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakyKrishna|Cart</title>
+</head>
+
+
+<body>
+
+    <section layout:fragment="content">
+        <div class="product-page">
+            <!-- Left Side -->
+            <div class="image-gallery">
+                <img th:src="@{'/images/'+${cake.id}}" class="main-image" id="mainImage" alt="Main Product">
+            </div>
+
+            <!-- Right Side -->
+            <div class="product-details">
+                <h2 class="product-title" th:text="${cake.name}">Peach Swirl Cake<i class="bi bi-heart heart"></i></h2>
+                <p class="rating">★★★★★ (12 Reviews)</p>
+
+                <!-- price -->
+                <div class="product-cake-price mb-0">
+                    <i class="bi bi-currency-rupee"></i>
+                    <span id="price" th:text="${cake.discountedPrice}" th:data-base-price="${cake.discountedPrice}">
+                        DisAmt
+                    </span>
+
+                    <span id="sellingPrice" th:text="${cake.sellingPrice}" th:data-sell-price="${cake.sellingPrice}" 
+                        style="color: #865e7b; font-size: 14px;" class="text-decoration-line-through">
+                        SellAmt
+                    </span>
+
+                    <span class="text-danger">(30% off)</span>
+                </div>
+
+
+                <p class="product-desc" th:text="${cake.description}">
+                    A single-tiered cake with soft peach-colored frosting, decorated with white whipped cream rosettes
+                    and small silver edible pearls. It is topped with a large black "Happy Birthday" topper.
+                </p>
+
+                <div class="weight-options">
+                    <span>Select Weight:</span><br>
+                    <button class="weight-btn active" data-weight="1000" data-multiplier="1">1 Kg</button>
+                    <button class="weight-btn" data-weight="1500" data-multiplier="1.5">1.5 Kg</button>
+                    <button class="weight-btn" data-weight="2000" data-multiplier="2">2 Kg</button>
+                </div>
+                <!-- <button class="buy-btn">Add to Cart</button> -->
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" th:name="cakeId" th:value="${cake.id}" />
+                    <input type="hidden" name="weight" id="selectedWeight" value="1000" />
+                    <button class="buy-btn" id="buyNowBtn">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+
+
+        <script>
+            const weightButtons = document.querySelectorAll(".weight-btn");
+            const weightInput = document.getElementById("selectedWeight");
+
+            const priceSpan = document.getElementById("price");
+            const sellingPriceSpan = document.getElementById("sellingPrice");
+
+            const basePrice = parseFloat(priceSpan.getAttribute("data-base-price"));
+            const sellPrice = parseFloat(sellingPriceSpan.getAttribute("data-sell-price")); // ✅ now exists
+
+            weightButtons.forEach(btn => {
+                btn.addEventListener("click", function () {
+
+                    // Remove active class
+                    weightButtons.forEach(b => b.classList.remove("active"));
+                    this.classList.add("active");
+
+                    // Get selected weight & multiplier
+                    const selectedWeight = this.getAttribute("data-weight");
+                    const multiplier = parseFloat(this.getAttribute("data-multiplier"));
+
+                    // Update hidden field
+                    weightInput.value = selectedWeight;
+
+                    // Update prices
+                    const newPrice = Math.round(basePrice * multiplier);
+                    const newSell = Math.round(sellPrice * multiplier);
+
+                    priceSpan.textContent = newPrice;
+                    sellingPriceSpan.textContent = newSell;
+                });
+            });
+        </script>
+
+
+    </section>
+
+</body>
+
+</html>

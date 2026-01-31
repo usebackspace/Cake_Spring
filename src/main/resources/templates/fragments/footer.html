@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div class="myfooter" th:fragment="footer">
+        <footer class="py-5">
+            <div class="row" id="myfooter-row">
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>Caky</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a th:href="@{/}" class="nav-link p-0 footer-nav-item">Home</a></li>
+                        <li class="nav-item mb-2"><a th:href="@{/products}" class="nav-link p-0 footer-nav-item">Products</a>
+                        </li>
+                        <li class="nav-item mb-2"><a th:href="@{/contact}" class="nav-link p-0 footer-nav-item">Reviews</a>
+                        </li>
+                        <li class="nav-item mb-2"><a th:href="@{/About}" class="nav-link p-0 footer-nav-item">About</a></li>
+                        <li class="nav-item mb-2"><a th:href="@{/PrivacyPolicy}" class="nav-link p-0 footer-nav-item">Privacy Policy</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>Categories</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a th:href="@{/Blackforest}" class="nav-link p-0  footer-nav-item">Blackforest</a></li>
+                        <li class="nav-item mb-2"><a th:href="@{/Blueberry}" class="nav-link p-0 footer-nav-item">Blueberry</a>
+                        </li>
+                        <li class="nav-item mb-2"><a th:href="@{/Butterscotch}" class="nav-link p-0 footer-nav-item">Butterscotch</a>
+                        </li>
+                        <li class="nav-item mb-2"><a th:href="@{/Coffee}" class="nav-link p-0 footer-nav-item">Coffee</a></li>
+                        <li class="nav-item mb-2"><a th:href="@{/Cheese}" class="nav-link p-0 footer-nav-item">Cheese</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2 mb-3">
+                    <h5>More</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a th:href="@{/TermsAndCondition}" class="nav-link p-0 footer-nav-item">Terms & Condition</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 footer-nav-item">Features</a>
+                        </li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 footer-nav-item">Pricing</a>
+                        </li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 footer-nav-item">FAQs</a></li>
+                        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 footer-nav-item">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-5 offset-md-1 mb-3">
+                    <form>
+                        <h5>Contact Us</h5>
+                        <p class="footer-nav-item">Monthly digest of what's new and exciting from us.</p>
+                        <!-- <div class="d-flex flex-column flex-sm-row w-100 gap-2"> <label for="newsletter1"
+                                class="visually-hidden">Email address</label> <input id="newsletter1" type="email"
+                                class="form-control" placeholder="Email address"> <button class="btn btn-purple btn-outline-purple"
+                                type="button">Subscribe</button>
+                        </div> -->
+                        <ul class="list-unstyled d-flex">
+                            <li class="">
+                                <a class="link-body-emphasis" href="https://www.instagram.com/Caky/" aria-label="Instagram">
+                                    <i class="bi bi-instagram social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                            <li class="ms-3">
+                                <a class="link-body-emphasis" href="https://www.facebook.com/profile.php?id=100089705659156" aria-label="Facebook">
+                                    <i class="bi bi-facebook social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                            <li class="ms-3">
+                                <a class="link-body-emphasis" href="https://wa.me/918208628829?text=Hello%20I%20want%20to%20order%20a%20cake" aria-label="Whatsapp">
+                                    <i class="bi bi-whatsapp social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </form>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top" style="padding-left: 40px; padding-right: 40px;">
+                <p>© 2025 Caky, Inc. All rights reserved.</p>
+
+            </div>
+        </footer>
+
+    </div>
+</body>
+
+</html>

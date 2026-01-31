@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <div id="myborder" class="container" th:fragment="carousel">
+
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <th:block th:each="cake, stat: ${cakes}">
+                    <th:block th:if="${stat.index % 4 == 0}">
+                        <div class="carousel-item carousel-item-cc" th:classappend="${stat.index==0}? ' active'">
+                            <div class="cards-wrapper cards-wrapper-cc">
+                    </th:block>
+
+                    <div class="card">
+
+                        <img th:src="@{'/images/' + ${cake.id}}" class="card-img-top" alt="CakeImage">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${cake.name}">Card Title 1</h5>
+                            <p class="card-text" th:text="${cake.smallDescription}">Some short description goes
+                                here.</p>
+                            <p>
+                                <i class="bi bi-currency-rupee"></i><span
+                                    th:text="${cake.discountedPrice}">DisAmt</span>
+                                <span class="text-decoration-line-through" th:text="${cake.sellingPrice}">SellAmt</span>
+                                <span class="text-danger">(72% off)</span>
+                            </p>
+
+                            <a th:href="@{/description}" class="btn btn-custom">View</a>
+                            <a th:href="@{#}" class="btn btn-custom">Buy Now</a>
+                        </div>
+
+                    </div>
+
+                    <th:block th:if="${(stat.index % 4) == 3 or stat.last}">
+            </div>
+        </div>
+        </th:block>
+
+        </th:block>
+    </div>
+
+    <button class="carousel-control-prev scroll-btn left" type="button" data-bs-target="#carouselExample"
+        data-bs-slide="prev">
+        <i class="bi bi-chevron-left"></i>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next scroll-btn right" type="button" data-bs-target="#carouselExample"
+        data-bs-slide="next">
+        <i class="bi bi-chevron-right"></i>
+        <span class="visually-hidden">Next</span>
+    </button>
+
+    </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Bakery Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f9f4f7, #ede1e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ✅ MAIN LOGIN CARD */
+    .login-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      transition: 0.3s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* ✅ LEFT IMAGE SECTION */
+    .login-image {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .login-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .login-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .brand-overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      color: white;
+      z-index: 2;
+    }
+
+    .brand-overlay h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand-overlay p {
+      font-size: 14px;
+      color: #ede1e9;
+    }
+
+    /* ✅ RIGHT LOGIN FORM */
+    .login-form {
+      padding: 50px 35px;
+      color: #3d1532;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      background: #ffffff;
+    }
+
+    .login-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #652354;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: #865e7b;
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 14px 45px 14px 14px;
+      border-radius: 8px;
+      border: 1px solid #ede1e9;
+      outline: none;
+      background: #f9f4f7;
+      color: #3d1532;
+      font-size: 15px;
+    }
+
+    .input-box input:focus {
+      border-color: #903168;
+    }
+
+    .input-box i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a54277;
+    }
+
+    .input-box input::placeholder {
+      color: #865e7b;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #865e7b;
+    }
+
+    .remember-forgot a {
+      color: #903168;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .remember-forgot a:hover {
+      text-decoration: underline;
+    }
+
+    /* ✅ LOGIN BUTTON */
+    .login-btn {
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(135deg, #903168, #a54277);
+      color: white;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .signup-text {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 10px;
+      color: #865e7b;
+    }
+
+    .signup-text a {
+      color: #903168;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* ✅ RESPONSIVE */
+    @media (max-width: 768px) {
+      .login-card {
+        grid-template-columns: 1fr;
+      }
+
+      .login-image {
+        height: 250px;
+      }
+
+      .login-form {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <div class="login-card">
+
+    <!-- ✅ LEFT IMAGE SECTION -->
+    <div class="login-image">
+      <img th:src="@{/images/catelog/ComicCakeImage.jpg}" alt="Bakery Image">
+
+      <div class="brand-overlay">
+        <h1>CakyKrishna</h1>
+        <p>Luxury Bakery Experience</p>
+      </div>
+    </div>
+
+    <!-- ✅ RIGHT LOGIN FORM -->
+    <form class="login-form" method="post" th:action="@{/login}">
+      <h1 class="login-title">Welcome Back</h1>
+
+      <div th:if="${param.error}" class="alert alert-danger">
+        Invalid username or password.
+      </div>
+      <div th:if="${param.logout}" class="alert alert-success">
+       <p class="login-subtitle">You have been logged out.</p> 
+      </div>
+      <div th:unless="${param.logout}" class="alert alert-danger">
+        <p class="login-subtitle">Login to your bakery account</p>
+      </div>
+
+      <div class="input-box">
+        <input type="text" placeholder="Username" name="username" required>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Password" name="password" required>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="remember-forgot">
+        <label>
+          <input type="checkbox"> Remember Me
+        </label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <input type="submit" class="login-btn" value="Login">
+
+      <p class="signup-text">
+        Don't have an account?
+        <a th:href="@{/signUp}">Sign Up</a>
+      </p>
+      </from>
+
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caky|ButterScotch</title>
+</head>
+
+<body>
+
+    <div id="myborder" class="container" th:fragment="BSCake">
+        <h1 id="tagline-products">Butterscotch Cakes</h1>
+        <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+                <!-- Page 1 -->
+                <div class="carousel-item carousel-item-cc active">
+                    <div class="cards-wrapper cards-wrapper-cc">
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/butterscotch/BS1.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 1</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a th:href="@{/description}" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                            
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/butterscotch/BS2.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 2</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/butterscotch/BS3.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 3</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/butterscotch/BS4.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 4</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

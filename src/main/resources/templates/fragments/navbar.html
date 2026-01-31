@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <div th:fragment="navbar">
+        <div id="header">
+            <nav class="navbar navbar-expand-lg ">
+                <div class="container-fluid">
+                    <a class="navbar-brand" th:href="@{/}">
+                        <img th:src="@{/images/brand/logo_75x75.png}" alt="Logo" width="50" height="44"
+                            class="d-inline-block align-text-center mb-2">
+
+                        <span id="logoText">Caky</span> </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav me-auto mb-2 align-text-center">
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" aria-current="page" th:href="@{/}">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" th:href="@{/products}">Product</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" th:href="@{/About}">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" th:href="@{/contact}">Reviews</a>
+                            </li>
+                        </ul>
+                        <!-- <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-outline-purple" type="submit">Search</button> -->
+                            <!-- <a class="nav-link header-nav-link me-3" th:href="@{/login}"><button class="btn btn-outline-purple" type="button">Login</button></a> -->
+                            <!-- <a class="nav-link header-nav-link me-3" th:href="@{/signUp}"><button id="" class="btn btn-outline-purple" type="button">Sign-up</button></a> -->
+
+                        <!-- </form> -->
+
+                        <!-- <a class="nav-link header-nav-link me-2" th:href="@{/AddToCart}"><button id="sign-up"
+                                class="btn btn-outline-purple rounded-5" type="button" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="My Cart"><i
+                                    class="bi bi-cart-fill social-icon"></i></button></a>
+
+                         <a class="nav-link header-nav-link me-2" th:href="@{/AddToCart}"><button id="sign-up"
+                                class="btn btn-outline-purple rounded-5" type="button"><i class="bi bi-person-fill"></i></button></a>
+
+                         <a class="nav-link header-nav-link me-2" th:href="@{/AddToCart}"><button id="sign-up"
+                                class="btn btn-outline-purple rounded-5" type="button"><i class="bi bi-box-arrow-right"></i></button></a> -->
+
+                        <!-- <ul class="list-unstyled d-flex" style="margin-bottom: 0; margin-top: 0;">
+                            <li class="ms-3">
+                                <a class="link-body-emphasis" th:href="@{/AddToCart}" aria-label="Cart">
+                                    <i class="bi bi-cart social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                            
+                            <li class="ms-3">
+                                <a class="link-body-emphasis" th:href="@{/signUp}" aria-label="Account">
+                                    <i class="bi bi-person social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                            <li class="ms-3">
+                                <a class="link-body-emphasis" th:href="@{/login}" aria-label="Logout">
+                                    <i class="bi bi-box-arrow-right social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                        </ul> -->
+
+                        <ul class="navbar-nav ms-auto mb-2 align-text-center">
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" aria-current="page" th:href="@{/signUp}"
+                                    sec:authorize="isAnonymous()">Register</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" th:href="@{/login}"
+                                    sec:authorize="isAnonymous()">Login</a>
+                            </li>
+                             <li class="nav-item me-2" >
+                                <a class="link-body-emphasis" th:href="@{/cart/view}" aria-label="Cart" sec:authorize="isAuthenticated()">
+                                    <i class="bi bi-cart social-icon" id="icon"></i>
+                                </a>
+                            </li>
+                             <li class="nav-item me-2" >
+                                <a class="link-body-emphasis" th:href="@{/admin}" aria-label="Cart" sec:authorize="hasRole('ADMIN')">
+                                    <i class="bi bi-person-gear social-icon" id="icon"></i>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link header-nav-link" th:href="@{/}"
+                                    sec:authorize="isAuthenticated()"><span th:remove="tag"
+                                        sec:authentication="name">thymeleaf</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <form th:action="@{/logout}" method="post" class="logout">
+                                    <button type="submit" class="nav-link header-nav-link"
+                                        sec:authorize="isAuthenticated()">Logout</a>
+                                </form>
+                            </li>
+                        </ul>
+
+                    </div>
+
+            </nav>
+        </div>
+        <div id="strip">
+            <marquee behavior="scroll" direction="left">Delicious Till The Last Piece! &nbsp;&nbsp;&nbsp;<a
+                    th:href="@{#}" id="orderLink">Order
+                    Now</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                Refer a friend & both get ₹150 OFF on next orders.</marquee>
+        </div>
+
+        <div id="fakeHeader">
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

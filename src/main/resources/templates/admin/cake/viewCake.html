@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{admin/admin}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div layout:fragment="content">
+
+        <div class="container-fluid">
+            <div class="head">
+                <h1>Cake Management</h1>
+                <a th:href="@{/admin/cake/addCake}" class="btn btn-success mb-4">Add Cake</a>
+            </div>
+
+
+            <div class="row">
+                <div class="col-12">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Id</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Selling Price</th>
+                                <th scope="col">Discounted Price</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cake: ${cake}">
+                                <td scope="row" th:text="${cake.id}"></td>
+                                <td scope="row" th:text="${cake.name}"></td>
+                                <td scope="row" th:text="${cake.category}"></td>
+                                <td scope="row" th:text="${cake.sellingPrice}"></td>
+                                <td scope="row" th:text="${cake.discountedPrice}"></td>
+                                <td>
+                                    <div th:if="${cake.cakeImage != null}">
+                                        <img th:src="@{'/admin/cake/image/' +${cake.id}}" alt="cake" width="100"
+                                            height="130">
+                                    </div>
+                                    <div th:if="${cake.cakeImage == null}">No Image</div>
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/admin/cake/updateCake/{id}(id=${cake.id})}"
+                                        class="btn btn-warning btn-sm">Edit</a>
+                                    <a th:href="@{/admin/cake/deleteCake/{id}(id=${cake.id})}"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure?')">Delete</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

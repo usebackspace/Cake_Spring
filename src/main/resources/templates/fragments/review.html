@@ -1,0 +1,156 @@
+<!-- <div id="myborder" class="container" th:fragment="review">
+
+    <h1 id="tagline-products">About Us</h1>
+
+    <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <div class="carousel-item carousel-item-cc active">
+                <div class="cards-wrapper cards-wrapper-cc">
+
+                    <div class="card scale-in">
+                        <video th:src="@{videos/about1.mp4}" class="card-img-top" alt="" autoplay muted loop
+                            playsinline>
+                    </div>
+                    
+
+                    <div class="card scale-in">
+                        <video th:src="@{videos/about2.mp4}" class="card-img-top" alt="" autoplay muted loop
+                            playsinline>
+                    </div>
+
+
+                    <div class="card scale-in">
+                        <video th:src="@{videos/about3.mp4}" class="card-img-top" alt="" autoplay muted loop
+                            playsinline>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div> -->
+
+
+<div id="myborder" class="container" th:fragment="review">
+
+    <h1 id="about-head" style="color: #865e7b;">Customers Review</h1>
+            <div id="about-line"></div>
+
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <!-- Page 1 -->
+                <div class="carousel-item carousel-item-cc active">
+                    <div class="cards-wrapper cards-wrapper-cc">
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/m1.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Aarav Sharma</h3>
+                                <p class="card-text">Absolutely loved the freshness! Every bite tasted like it was baked straight from the heart. Caky cakes always feel homemade, warm, and crafted with so much love that it turns even a simple moment into a beautiful memory.</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/f1.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Priya Verma</h3>
+                                <p class="card-text">The cake was beautifully designed and tasted even better than it looked. The detailing, colors, and texture made it feel premium, while the flavors had that perfect homemade charm. Truly perfect for any celebration!</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/m2.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Rohan Mehta</h3>
+                                <p class="card-text">Amazing customization and stunning execution! I shared a small idea, and Caky turned it into something far more beautiful than I imagined. The taste, texture, and finishing were all exceptional.</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/f2.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Sneha Kapoor</h3>
+                                <p class="card-text">Soft, flavorful, and perfectly balanced—every bite melted in the mouth! Caky puts genuine care into every cake, and it shows in the freshness, creativity, and wonderful taste. Highly impressed!</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+
+                <!-- Page 2 -->
+                <div class="carousel-item carousel-item-cc">
+                    <div class="cards-wrapper cards-wrapper-cc">
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/m3.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Kunal Gupta</h3>
+                                <p class="card-text">Brilliant packaging, timely delivery, and unbelievably delicious cake! The design was neat, elegant, and beautifully crafted. You can clearly see the passion and effort in every detail.</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/f3.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Ananya Joshi</h3>
+                                <p class="card-text">The cake looked absolutely stunning and tasted heavenly. Each layer was soft, rich, and full of flavor. Caky truly adds a magical touch to every celebration with their creativity and quality.</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/m4.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Vikram Singh</h3>
+                                <p class="card-text">One of the best homemade cakes I’ve ever tasted! The flavors were balanced, the decoration was beautiful, and the overall experience felt very personal and heartwarming.</p>
+                            </div>
+                        </div>
+
+                        <div class="card customer-card">
+                            <div id="card-wrapper-review"  class="card-body card-body-review">
+                                <h4 style="color: #865e7b;">★★★★★</h4>
+                                <img th:src="@{/images/customers/f4.jpg}" class="card-img-top " id="person-image">
+                                <h3 class="card-title">Meera Iyer</h3>
+                                <p class="card-text">Perfect texture, rich flavor, and eye-catching decoration! The cake added joy and sweetness to our occasion. Caky’s attention to detail and love for baking makes every creation truly special.</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+            <button class="carousel-control-prev scroll-btn left" type="button" data-bs-target="#carouselExample"
+                data-bs-slide="prev">
+                <i class="bi bi-chevron-left"></i>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next scroll-btn right" type="button" data-bs-target="#carouselExample"
+                data-bs-slide="next">
+                <i class="bi bi-chevron-right"></i>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+

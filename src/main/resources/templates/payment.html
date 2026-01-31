@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakyKrishna | Payment</title>
+
+    <style>
+        body {
+            background: #f9f4f7;
+            color: #3d1532;
+            font-family: Arial;
+        }
+
+        .payment-container {
+            max-width: 600px;
+            margin: auto;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .payment-wrapper {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 35px 30px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #903168;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .payment-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            background: #865e7b;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .payment-button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #a54277, #903168);
+        }
+
+        /* Google Pay */
+        /* .google-pay-btn {
+        background: #903168;
+    } */
+
+        .google-pay-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Apple Pay */
+        /* .apple-pay-btn {
+        background: #903168;
+    } */
+
+        .apple-pay-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media(max-width: 480px) {
+            .payment-wrapper {
+                padding: 25px;
+            }
+
+            .payment-button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="payment-container">
+            <div class="payment-wrapper">
+
+                <h3 class="text-center">Complete Your Payment</h3>
+
+                <div class="payment-options">
+
+                    <!-- PayPal Button -->
+                    <div class="payment-option" th:if="${paypalButton != null}">
+                        <div th:text="${paypalButton}"></div>
+                    </div>
+
+                    <!-- COD Payment -->
+                    <div class="payment-option">
+                        <form th:action="@{/order/cod}" method="post">
+                            <input type="hidden" name="userId" th:value="${userId}">
+                            <input type="hidden" name="addressId" th:value="${selectedAddress.id}">
+                            <button class="payment-button cod-btn"> 🛒 Cash On Delivery
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Credit Card -->
+                    <div class="payment-option">
+                        <button class="payment-button credit-card-btn">💳 Pay with Credit/Debit Card</button>
+                    </div>
+
+                    <!-- Google Pay -->
+                    <div class="payment-option">
+                        <button class="payment-button google-pay-btn">🅶 Pay with Google Pay</button>
+                    </div>
+
+                    <!-- Apple Pay -->
+                    <div class="payment-option">
+                        <button class="payment-button apple-pay-btn"> Pay with Apple Pay</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</body>
+
+</html>

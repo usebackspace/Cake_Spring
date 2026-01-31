@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{admin/admin}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="container-fluid mt-3">
+            <div class="head">
+                <h1>Order Management</h1>
+                <a th:href="@{/admin/order/add}" class="btn btn-primary mb-3">Add New Order</a>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Id</th>
+                                <th>Cake Name</th>
+                                <th>Cake Image</th>
+                                <th>Customized Image</th>
+                                <th>Customer Name</th>
+                                <th>Address</th>
+                                <th>Weight (in grams)</th>
+                                <th>Instructions</th>
+                                <th>Quantity</th>
+                                <th>Delivery Date</th>
+                                <th>Total Price</th>
+                                <!-- <th>Status</th> -->
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="order : ${orders}">
+                                <th th:text="${order.id}">1</th>
+
+                                <!-- Cake Name -->
+                                <td
+                                    th:text="${order.cake != null ? (order.cake.name+' /'+order.cake.category) : 'N/A'}">
+                                    Cake Name</td>
+
+                                <!-- Cake Image -->
+                                <td>
+                                    <div th:if="${order.cake.cakeImage != null}">
+                                        <img th:src="@{'/admin/cake/image/'+${order.cake.id}}" height="100" width="130">
+                                    </div>
+                                    <div th:if="${order.cake.cakeImage == null}">
+                                        No Image
+                                    </div>
+                                </td>
+
+                                <!-- Custom Image -->
+
+                                <td>
+                                    <div th:if="${order.customImage != null}">
+                                        <img th:src="@{'/admin/order/image/' +${order.id}}" alt="" height="100"
+                                            width="130">
+                                    </div>
+                                    <div th:if="${order.customImage == null}">
+                                        No Image
+                                    </div>
+                                </td>
+
+                                <!-- Customer Name -->
+                                <td th:text="${order.user != null ? order.user.username : 'N/A'}">Customer</td>
+
+                                <!-- Address -->
+                                <td
+                                    th:text="${order.address != null ? (order.address.building + ', ' + order.address.area +' ,'+ order.address.city +' ,'+ order.address.state) : 'N/A'}">
+                                    Address</td>
+
+                                <!-- Weight -->
+                                <td th:text="${order.weight}">1000</td>
+
+                                <!-- Instructions -->
+                                <td th:text="${order.instructions}">None</td>
+
+                                <!-- Quantity -->
+                                <td th:text="${order.quantity}">1</td>
+
+                                <!-- Delivery Date -->
+                                <td th:text="${#temporals.format(order.deliveryDate, 'dd-MM-yyyy')}"></td>
+
+                                <!-- Total Price -->
+                                <td th:text="${order.quantity * (order.cake != null ? (order.cake.discountedPrice * order.weight/1000.0) : 0)}">
+                                    0</td>
+
+                                <!-- <td th:text="${order.status}"></td> -->
+
+                                <!-- Actions -->
+                                <td>
+                                    <a th:href="@{/admin/order/update/{id}(id=${order.id})}">
+                                        <button class="btn btn-warning btn-sm">Edit</button>
+                                    </a>
+                                    <br>
+                                    <a th:href="@{/admin/order/delete/{id}(id=${order.id})}">
+                                        <button class="btn btn-danger btn-sm">Delete</button>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${orders.isEmpty()}">
+                                <td colspan="11" class="text-center">No orders found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

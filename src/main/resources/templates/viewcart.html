@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <title>Shopping Cart</title>
+    <style>
+        /* ===== GLOBAL BACKGROUND ===== */
+        body {
+            background: #f9f4f7;
+            color: #3d1532;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: #652354;
+            padding: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #ede1e9 !important;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            padding: 10px 14px;
+            transition: 0.2s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #903168;
+            color: #ffffff !important;
+        }
+
+        /* ===== CART CARD ===== */
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #ede1e9;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Fix spacing & alignment inside card */
+        .card-body .row {
+            align-items: center !important;
+        }
+
+        /* Reduce extra gap between sections */
+        .card-body {
+            padding: 20px 25px !important;
+        }
+
+        /* ===== PRODUCT IMAGE ===== */
+        .card img {
+            width: 100%;
+            max-width: 110px;
+
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+
+        /* ===== PRODUCT TITLE ===== */
+        .card .lead {
+            color: #903168 !important;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Weight text */
+        .card small {
+            color: #6c4b63;
+        }
+
+        /* ===== QUANTITY CONTROLS ===== */
+        .form-control {
+            border: 1px solid #903168;
+            color: #652354;
+            background: #f9f4f7;
+            font-weight: 600;
+        }
+
+        /* Fix vertical alignment */
+        .col-md-3.col-lg-3.col-xl-2.d-flex {
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .col-md-3.col-lg-3.col-xl-3 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .col-md-3.col-lg-3.col-xl-3 h5 {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Icons */
+        .btn-link {
+            color: #903168;
+            font-size: 20px;
+        }
+
+        .btn-link:hover {
+            color: #652354;
+        }
+
+        /* ===== DELIVERY DATE SECTION ===== */
+        .col-md-4.mt-3 {
+            margin-top: 0 !important;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .col-md-4.mt-3 label {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        /* Align Save button */
+        .col-md-4 .btn {
+            width: fit-content;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* ===== PRICE ===== */
+        h5.text-danger {
+            color: #652354 !important;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Align price container */
+        .col-md-3.col-lg-2.col-xl-2.offset-lg-1 {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ===== DELETE BUTTON ===== */
+        .btn-danger {
+            background: #903168 !important;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: red !important;
+        }
+
+        .col-md-1.col-lg-1.col-xl-1.text-end {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* ===== PROCEED TO PAY BUTTON ===== */
+        .proceed-to-pay {
+            background: linear-gradient(135deg, #903168, #652354);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .proceed-to-pay:hover {
+            background: #652354;
+            
+        }
+
+        /* ===== EMPTY CART ===== */
+        .empty-cart-box {
+            background: #ffffff;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* ===== MOBILE OPTIMIZATION ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .card-body .row {
+                text-align: center;
+                display: block;
+            }
+
+            .col-md-4.mt-3 {
+                margin-top: 15px !important;
+                align-items: center;
+            }
+
+            h5.text-danger {
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+
+        /* Empty cart layout fix */
+        .empty-cart-box {
+            background: #ffffff;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            max-width: 600px;
+            margin: 40px auto;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .empty-cart-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .empty-cart-image {
+            width: 260px;
+            max-width: 80%;
+        }
+
+
+        @media (max-width: 768px) {
+            .empty-cart-box {
+                padding: 30px 20px;
+                margin-top: 20px;
+            }
+
+            .empty-cart-image {
+                width: 200px;
+            }
+        }
+
+        .proceed-to-pay:hover{
+            color: #f9f4f7;
+        }
+    </style>
+</head>
+
+
+
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid profile view-cart view-cart-right-side-bar">
+            <div class="row">
+
+                <!-- Sidebar -->
+                <div class="col-md-2 d-none d-md-block sidebar pt-3">
+                    <nav>
+                        <div class="sidebar-sticky">
+                            <ul class="nav flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link" th:href="@{/profile}">
+                                        Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:href="@{/order}">
+                                        Orders
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link active" th:href="@{/cart/view}">
+                                        Cart
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:href="@{/address}">
+                                        Address
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Main Cart Section -->
+                <div class="col-md-8">
+                    <div class="container h-100 py-5">
+                        <div class="row d-flex justify-content-center align-items-center h-100">
+                            <div class="col-10">
+
+                                <!-- <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h3 class="fw-normal mb-0 text-black text-danger">Shopping Cart</h3>
+                                </div> -->
+
+                                <!-- Cart Items Loop -->
+                                <div th:each="item : ${cartItems}">
+                                    <div class="card rounded-3 mb-4">
+                                        <div class="card-body p-4">
+                                            <div class="row d-flex justify-content-between align-items-center">
+
+                                                <!-- Cake Image -->
+                                                <div class="col-md-2 col-lg-2 col-xl-2">
+                                                    <img th:src="@{/images/{id}(id=${item.cake.id})}"
+                                                        class="img-fluid rounded-3" alt="cake Image">
+                                                </div>
+
+                                                <!-- Cake Name -->
+                                                <div class="col-md-3 col-lg-3 col-xl-3">
+                                                    <p class="lead fw-normal text-danger mb-2"
+                                                        th:text="${item.cake.name}">
+                                                    </p>
+
+                                                    <small class="fw-bold text-muted">
+                                                        Weight: <span th:text="${item.weight / 1000} + ' Kg'"></span>
+                                                    </small>
+
+                                                    <h5 class="mb-0 text-danger mt-1"
+                                                        th:text="'₹' + ${(item.cake.discountedPrice * item.weight / 1000) * item.quantity}">
+                                                    </h5>
+                                                </div>
+
+
+                                                <!-- Quantity Controls -->
+                                                <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
+                                                    <a th:href="@{/cart/deleteQuantity/{id}(id=${item.id})}"
+                                                        class="btn btn-link px-2">
+                                                        <i class="bi bi-dash-circle"></i>
+                                                    </a>
+                                                    <div class="form-control form-control-sm text-center align-self-center"
+                                                        th:text="${item.quantity}">1</div>
+                                                    <a th:href="@{/cart/addQuantity/{id}(id=${item.id})}"
+                                                        class="btn btn-link px-2">
+                                                        <i class="bi bi-plus-circle"></i>
+                                                    </a>
+                                                </div>
+
+                                                <!-- ✅ Delivery Date Per Cart Item -->
+                                                <div class="col-md-4 mt-3">
+
+                                                    <form th:action="@{/cart/updateDeliveryDate}" method="post">
+
+                                                        <input type="hidden" name="cartItemId" th:value="${item.id}">
+
+                                                        <label class="fw-bold text-danger">Delivery Date</label>
+
+                                                        <input type="date" name="deliveryDate" class="form-control"
+                                                            th:min="${minDeliveryDate}" th:value="${item.deliveryDate}"
+                                                            required>
+
+                                                        <button type="submit" class="btn btn-sm proceed-to-pay mt-2">
+                                                            Save Date
+                                                        </button>
+
+                                                    </form>
+
+                                                </div>
+
+
+
+
+                                                <!-- Delete Button -->
+                                                <div class="col-md-1 col-lg-1 col-xl-1 text-end">
+                                                    <a th:href="@{/cart/delete/{id}(id=${item.id})}"><button
+                                                            type="submit" class="btn btn-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button></a>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                    <!-- If Dates Missing -->
+                                    <div th:if="${!#lists.isEmpty(cartItems)}" class="text-center mt-4">
+                                        <div th:if="${!allDatesSelected}">
+                                            <button class="btn proceed-to-pay" disabled>
+                                                Select Delivery Date For All Items
+                                            </button>
+                                        </div>
+
+                                        <!-- Proceed Button -->
+                                        <div th:if="${allDatesSelected}">
+                                            <a th:href="@{/checkout}">
+                                                <button class="btn proceed-to-pay">
+                                                    Proceed to Pay
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Empty Cart -->
+                                    <div class="empty-cart-box" th:if="${#lists.isEmpty(cartItems)}">
+
+                                        <div class="empty-cart-content">
+
+                                            <h2>Your cart is empty</h2>
+
+                                            <img th:src="@{/images/brand/emptycart.png}" alt="empty_cart"
+                                                class="empty-cart-image">
+
+                                            <a th:href="@{/products}">
+                                                <button type="button" class="btn proceed-to-pay mt-3">
+                                                    Continue Shopping
+                                                </button>
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+    </section>
+
+</body>
+
+</html>

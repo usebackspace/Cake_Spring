@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <title>Shopping Cart</title>
+    <style>
+        /* ================= GLOBAL ================= */
+        body {
+            background: #f9f4f7;
+            color: #3d1532;
+
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            background: #652354;
+            padding: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #ede1e9 !important;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            padding: 10px 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #903168;
+            color: #fff !important;
+        }
+
+        /* ================= ORDER CARD ================= */
+        .card {
+            margin: 2vh auto;
+            max-width: 100%;
+            padding: 4vh 0;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #ede1e9;
+            border-top: 3px solid #fc6731;
+            border-bottom: 3px solid #fc6731;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+
+        }
+
+        /* Title */
+        .title {
+            color: #fc6731;
+            font-weight: 600;
+            margin-bottom: 2vh;
+            padding: 0 8%;
+            font-size: 1.6rem;
+            text-align: center;
+        }
+
+        /* Content Sections */
+        .info,
+        .pricing,
+        .total {
+            padding: 1% 8%;
+        }
+
+        /* Texts */
+        #heading {
+            color: grey;
+            font-weight: 500;
+        }
+
+        #details {
+            font-weight: 400;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: rgba(230, 227, 227, 0.4);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .pricing .row {
+            margin-bottom: 10px;
+        }
+
+        /* Total Section */
+        .total {
+            font-weight: bold;
+            color: #652354;
+        }
+
+        .total big {
+            font-size: 1.4rem;
+        }
+
+        /* ================= MOBILE RESPONSIVE ================= */
+        @media (max-width: 768px) {
+
+            /* Hide sidebar on phones */
+            .sidebar {
+                display: none;
+            }
+
+            /* Order Card mobile spacing */
+            .card {
+                width: 90%;
+                padding: 3vh 0;
+            }
+
+            /* Title Smaller */
+            .title {
+                font-size: 1.4rem;
+            }
+
+            /* Make all text center on mobile */
+            .info .col-7,
+            .pricing .col-9,
+            .pricing .col-3,
+            .total .col-9,
+            .total .col-3 {
+                text-align: center;
+            }
+
+            .pricing .row {
+                margin-bottom: 12px;
+            }
+
+            .total big {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                margin-left: 100px;
+            }
+        }
+    </style>
+</head>
+
+
+
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid profile view-cart view-cart-right-side-bar">
+            <div class="row">
+
+                <!-- Sidebar -->
+                <div class="col-md-2 d-none d-md-block sidebar pt-3">
+                    <nav>
+                        <div class="sidebar-sticky">
+                            <ul class="nav flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link active" th:href="@{/profile}">
+                                        Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link " th:href="@{/order}">
+                                        Orders
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link " th:href="@{/cart/view}">
+                                        Cart
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" th:href="@{/address}">
+                                        Address
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Main Cart Section -->
+                <div class="col-md-8">
+                <h1 sec:authorize="isAuthenticated()" class="text-center mt-2">Welcome <span th:remove="tag" sec:authentication="name">thymeleaf</span>!</h1>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</body>
+
+</html>

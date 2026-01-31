@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <title>Add Address</title>
+    <style>
+        /* ===== GLOBAL ===== */
+        body {
+            background: #f9f4f7;
+            color: #3d1532;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: #652354;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #ede1e9 !important;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            padding: 12px 16px;
+            transition: 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #903168;
+            color: #ffffff !important;
+        }
+
+        /* ===== PAGE HEADING ===== */
+        h3.text-danger {
+            color: #652354 !important;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* ===== MAIN FORM CARD ===== */
+        .profile-form {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #ede1e9;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            padding: 30px;
+        }
+
+        /* ===== FORM INPUTS ===== */
+        .form-control {
+            border: 1px solid #903168;
+            font-weight: 600;
+            color: #652354;
+            background: #f9f4f7;
+            border-radius: 10px;
+        }
+
+        .form-control:focus {
+            border-color: #652354;
+            box-shadow: 0 0 0 2px rgba(101, 35, 84, 0.2);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-success {
+            background: linear-gradient(135deg, #903168, #652354);
+            border: none;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 30px;
+        }
+
+        .btn-success:hover {
+            background: #652354;
+        }
+
+        .btn-secondary {
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+
+        /* ===== LAYOUT FIX ===== */
+        .view-cart {
+            max-width: 100%;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== MOBILE OPTIMIZATION ===== */
+        @media (max-width: 992px) {
+            .sidebar {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .profile-form {
+                padding: 20px;
+               
+            }
+
+            .btn-success,
+            .btn-secondary {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+        }
+
+        @media (min-width: 768px) {
+            .container{
+                margin-left: 50px;
+            }
+        }
+
+        label{
+            padding-bottom: 5px;
+            padding-top: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid profile view-cart view-cart-right-side-bar">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-md-2 d-none d-md-block sidebar">
+                    <nav>
+                        <div class="sidebar-sticky">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" th:href="@{/profile}">Dashboard</a></li>
+                                
+                                <li class="nav-item"><a class="nav-link" th:href="@{/order}">Orders</a></li>
+                                <li class="nav-item"><a class="nav-link" th:href="@{/cart/view}">Cart</a></li>
+                                <li class="nav-item"><a class="nav-link active" th:href="@{/address}">Address</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-md-8">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="container profile-form">
+                                    <div class="reg">
+                                        <h3 class="text-danger">Add Address</h3>
+                                    </div>
+
+                                    <form th:action="@{/address/add}" th:object="${address}" method="post">
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="name">Address Type</label>
+                                            <input type="text" th:field="*{name}" class="form-control"
+                                                placeholder="Home" pattern="[A-Za-z\s]+"
+                                                title="Name should only contain letters" required />
+                                            <div class="text-danger" th:errors="*{name}"></div>
+                                        </div>
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="building">Flat No. / Building: </label>
+                                            <input type="text" th:field="*{building}" class="form-control"
+                                                placeholder="e.g., L-1204" required />
+                                            <div class="text-danger" th:errors="*{building}"></div>
+                                        </div>
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="area">Area</label>
+                                            <input type="text" th:field="*{area}" class="form-control"
+                                                placeholder="Enter Area" required />
+                                            <div class="text-danger" th:errors="*{area}"></div>
+                                        </div>
+
+                                        <!-- <div class="form-group mr-4 ml-4">
+                                            <label for="city">City</label>
+                                            <input type="text" th:field="*{city}" class="form-control"
+                                                placeholder="Enter City" required />
+                                            <div class="text-danger" th:errors="*{city}"></div>
+                                        </div> -->
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="city">City</label>
+                                            <select th:field="*{city}" class="form-control" required>
+                                                <option value="" disabled selected>Select State</option>
+                                                <option th:value="Badlapur" th:text="Badlapur"></option>
+                                                <option th:value="Ambernath" th:text="Ambernath"></option>
+                                                <option th:value="Ulhasnagar" th:text="Ulhasnagar"></option>
+                                            </select>
+                                            <div class="text-danger" th:errors="*{city}"></div>
+                                        </div>
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="state">State</label>
+                                            <select th:field="*{state}" class="form-control" required>
+                                                <option value="" disabled selected>Select State</option>
+                                                <option th:value="MAHARASHTRA" th:text="MAHARASHTRA"></option>
+                                            </select>
+                                            <div class="text-danger" th:errors="*{state}"></div>
+                                        </div>
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="pincode">Pincode</label>
+                                            <input type="number" th:field="*{pincode}" class="form-control"
+                                                placeholder="Enter 6-digit Pincode" pattern="\d{6}" maxlength="6"
+                                                title="Pincode must be exactly 6 digits" required />
+                                            <div class="text-danger" th:errors="*{pincode}"></div>
+                                        </div>
+
+                                        <div class="form-group mr-4 ml-4">
+                                            <label for="contact">Contact</label>
+                                            <input type="number" th:field="*{contact}" class="form-control"
+                                                placeholder="Enter Contact Number" pattern="\d{10}" maxlength="10"
+                                                title="Phone number must be 10 digits" required />
+                                            <div class="text-danger" th:errors="*{contact}"></div>
+                                        </div>
+
+                                        <div class="text-center mt-3">
+                                            <button type="submit" class="btn btn-success">Save Address</button>
+                                            <a th:href="@{/address}" class="btn btn-secondary">Cancel</a>
+                                        </div>
+
+                                    </form>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- end col-md-8 -->
+            </div> <!-- end row -->
+        </div> <!-- end container-fluid -->
+
+    </section>
+
+</body>
+
+</html>

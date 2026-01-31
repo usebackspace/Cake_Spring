@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{admin/admin}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Update Order</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="container">
+
+            <form th:action="@{/admin/order/update}" th:object="${order}" method="post" enctype="multipart/form-data">
+
+                <input type="hidden" name="" th:field="*{id}">
+                
+
+                <!-- <div class="mb-3">
+                <label class="form-label">User</label>
+                <input type="text" class="form-control" th:value="${order.user.username}" disabled>
+            </div> -->
+
+                <!-- cake -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Cake</label>
+                    <select name="" id="" th:field="*{cake.id}" class="form-select" required>
+                        <option value="" selected>Select Cake</option>
+                        <option value="" th:each="cake: ${cakes}" th:value="${cake.id}" th:text="${cake.name}"></option>
+                    </select>
+                </div>
+
+               
+
+                <!-- Order Status -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Status</label>
+                    <select name="" id="" th:field="*{status}" class="form-select" required>
+                        <option value="" selected disabled>Select Status</option>
+                        <option value="" th:each="status: ${status}" th:value="${status}" th:text="${status}"
+                            th:selected="${status==order.status}"></option>
+                    </select>
+                </div>
+
+                <!-- address -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Address</label>
+                    <select name="" id="" th:field="*{address.id}" class="form-select" required>
+                        <option value="" selected>Select City</option>
+                        <option value="" th:each="address: ${addresses}" th:value="${address.id}"
+                            th:text="${address.city}">
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Custom Image -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Custom Image (optional)</label>
+                    <input type="file" name="imageFile" id="" class="form-control">
+                </div>
+
+                <!-- instruction -->
+                <div class="mb-3">
+                    <label for="instruction" class="form-label">Baking Instruction (optional)</label>
+                    <input type="text" id="instruction" th:field="*{instructions}" class="form-control" value="None">
+                </div>
+
+                <!-- weight -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Weight (grams)</label>
+                    <input type="number" th:field="*{weight}" class="form-control" min="250" required>
+                </div>
+
+                <!-- Quantity -->
+                <div class="mb-3">
+                    <label for="" class="form-label">Quantity</label>
+                    <input type="number" th:field="*{quantity}" class="form-control" min="1" required>
+                </div>
+
+                <!-- Display error if present -->
+                <div th:if="${error}" class="alert alert-danger">
+                    <p th:text="${error}"></p>
+                </div>
+
+                <!-- Delivery Date -->
+                <div class="mb-3">
+                    <label for="deliveryDate" class="form-label">Delivery Date (2 days later or more)</label>
+                    <input type="date" id="deliveryDate" class="form-control" th:field="*{deliveryDate}" required>
+                </div>
+
+                <p>Saved Date: <span th:text="${order.deliveryDate}"></span></p>
+                
+                
+
+                <button type="submit" value="" class="btn btn-warning">Update Order</button>
+                <a href="#" th:href="@{/admin/order}" class="btn btn-secondary ms-3">Cancel</a>
+            </form>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const deliveryDate = document.getElementById('deliveryDate');
+            const minDate = new Date();
+            minDate.setDate(minDate.getDate() + 2);
+            deliveryDate.min = minDate.toISOString().split('T')[0];
+            
+        </script>
+    </div>
+</body>
+
+</html>

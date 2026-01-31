@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+
+    <div class="cake-slider-container" th:fragment="carousel">
+        <div class="cake-slider" >
+
+            <button class="slider-btn prev-btn left" onclick="scrollCarouselCake(-1)"><i class="bi bi-chevron-left"></i></button>
+            <!-- <button class="scroll-btn left" >
+                
+            </button> -->
+
+            <div class="cake-list" id="cakeCarousel">
+
+                <div class="cake-card" th:each="cake: ${cakes}">
+                    <div class="slider-badge">New</div>
+                    <a th:href="@{/ProductDescription/{id}(id=${cake.id})}">
+                        <img th:src="@{'/images/'+${cake.id}}" alt="Cake Image">
+                        <div class="card-body-cake">
+                            <h5 class="card-title-slider" th:text="${cake.name}">Card Title 1</h5>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+             <!-- <button class="scroll-btn right" onclick="scrollCarousel(1)">
+                
+            </button> -->
+            <button class="slider-btn next-btn right" onclick="scrollCarouselCake(1)"><i class="bi bi-chevron-right"></i></button>
+
+        </div>
+    </div>
+    </div>
+
+
+</body>
+
+</html>

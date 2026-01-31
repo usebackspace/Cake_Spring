@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <div class="product-page" th:fragment="productPage">
+        <!-- Left Side -->
+        <div class="image-gallery">
+            <img th:src="@{/images/catelog/Bestseller/BS1.webp}" class="main-image" id="mainImage" alt="Main Product">
+            <!-- <div class="thumbnail-container">
+                <img src="images/chocolate/choco1.webp" alt="thumb1" onclick="changeImage(this)">
+                <img src="images/chocolate/choco2.webp" alt="thumb2" onclick="changeImage(this)">
+                <img src="images/chocolate/choco3.webp" alt="thumb3" onclick="changeImage(this)">
+            </div> -->
+        </div>
+
+        <!-- Right Side -->
+        <div class="product-details">
+            <h2 class="product-title">Peach Swirl Cake<i class="bi bi-heart heart"></i></h2>
+            <p class="rating">★★★★★ (12 Reviews)</p>
+            <p class="price">₹<span id="price-val">2000</span> <small>(Inclusive of GST)</small></p>
+
+            <p class="product-desc">
+                A single-tiered cake with soft peach-colored frosting, decorated with white whipped cream rosettes and small silver edible pearls. It is topped with a large black "Happy Birthday" topper.
+            </p>
+
+            <div class="weight-options">
+                <span>Select Weight:</span><br>
+                <button class="weight-btn active" data-price="1000">1 Kg</button>
+                <button class="weight-btn" data-price="1500">1.5 Kg</button>
+                <button class="weight-btn" data-price="2000">2 Kg</button>
+            </div>
+            <!-- <button class="buy-btn">Add to Cart</button> -->
+            <button class="buy-btn" id="buyNowBtn">Buy Now</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

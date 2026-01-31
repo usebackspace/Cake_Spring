@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Policy | CakyKrishna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f9f4f7;
+      font-family: "Merriweather", serif;
+    }
+
+    .privacy-header {
+      background: linear-gradient(135deg, #652354, #903168);
+      color: white;
+      padding: 80px 20px 60px;
+      text-align: center;
+    }
+
+    .privacy-header h1 {
+      font-size: 42px;
+      font-weight: 600;
+    }
+
+    .privacy-header p {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .privacy-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: -40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .privacy-container h3 {
+      color: #652354;
+      font-size: 22px;
+      margin-top: 25px;
+    }
+
+    .privacy-container p,
+    .privacy-container li {
+      color: #3d1532;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .privacy-container ul {
+      padding-left: 20px;
+    }
+
+    .policy-highlight {
+      background: #f3e8ef;
+      border-left: 5px solid #903168;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .accept-box {
+      background: #ede1e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .accept-box p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .btn-purple {
+      background-color: #903168;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 25px;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-purple:hover {
+      background-color: #652354;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      color: #652354;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .privacy-header h1 {
+        font-size: 32px;
+      }
+
+      .privacy-container {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ HEADER SECTION -->
+  <div class="privacy-header">
+    <h1>Privacy Policy</h1>
+    <p>Your trust matters to us at <strong>CakyKrishna</strong></p>
+  </div>
+
+  <!-- ✅ POLICY CONTENT -->
+  <div class="container mb-5">
+    <div class="privacy-container">
+
+      <p>
+        This Privacy Policy describes how <strong>CakyKrishna</strong> collects, uses, and protects your personal information when you sign up or use our website.
+      </p>
+
+      <div class="policy-highlight">
+        By creating an account with CakyKrishna, you agree to the collection and use of your information in accordance with this policy.
+      </div>
+
+      <h3>1. Information We Collect</h3>
+      <ul>
+        <li>Full Name</li>
+        <li>Email Address</li>
+        <li>Phone Number</li>
+        <li>Delivery Address</li>
+        <li>Order History & Preferences</li>
+      </ul>
+
+      <h3>2. How We Use Your Information</h3>
+      <ul>
+        <li>To process cake orders and deliveries</li>
+        <li>To communicate order updates</li>
+        <li>To improve our website & services</li>
+        <li>To prevent fraudulent activities</li>
+      </ul>
+
+      <h3>3. Data Protection & Security</h3>
+      <p>
+        We implement strict security measures to protect your personal information from unauthorized access, misuse, or disclosure.
+      </p>
+
+      <h3>4. Cookies Policy</h3>
+      <p>
+        CakyKrishna uses cookies to enhance user experience, personalize content, and analyze traffic.
+      </p>
+
+      <h3>5. Third-Party Services</h3>
+      <p>
+        We may share minimal necessary data with trusted payment gateways and delivery partners only for order fulfillment.
+      </p>
+
+      <h3>6. Your Rights</h3>
+      <ul>
+        <li>You may update your account details anytime</li>
+        <li>You can request account deletion</li>
+        <li>You may opt-out of promotional emails</li>
+      </ul>
+
+      <h3>7. Policy Updates</h3>
+      <p>
+        We may revise this Privacy Policy periodically. All updates will be reflected on this page.
+      </p>
+
+      <h3>8. Contact Us</h3>
+      <p>
+        If you have any questions regarding this Privacy Policy, you may contact us at:
+        <br><strong>Email:</strong> support@cakykrishna.com
+      </p>
+
+      <!-- ✅ ACCEPT SECTION FOR SIGNUP -->
+      <div class="accept-box">
+        <p>By signing up, you agree to our Privacy Policy & Terms of Service.</p>
+        <a th:href="@{/signUp}" class="btn btn-purple">Back to Sign Up</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    © 2025 CakyKrishna. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CakyKrishna|Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f9f4f7, #ede1e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    /* ✅ MAIN SIGNUP CARD (HEIGHT REDUCED) */
+    .signup-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      transition: 0.3s ease;
+    }
+
+    .signup-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* ✅ LEFT IMAGE (SHORTER) */
+    .signup-image {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .signup-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* DARK OVERLAY */
+    .signup-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .brand-overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      z-index: 2;
+    }
+
+    .brand-overlay h1 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .brand-overlay p {
+      font-size: 13px;
+      color: #ede1e9;
+    }
+
+    /* ✅ RIGHT FORM (VERTICAL SPACING REDUCED) */
+    .signup-form {
+      padding: 30px 30px;
+      color: #3d1532;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .signup-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #652354;
+    }
+
+    .signup-subtitle {
+      font-size: 13px;
+      color: #865e7b;
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 11px 40px 11px 12px;
+      /* reduced input height */
+      border-radius: 7px;
+      border: 1px solid #ede1e9;
+      outline: none;
+      background: #f9f4f7;
+      color: #3d1532;
+      font-size: 14px;
+    }
+
+    .input-box input:focus {
+      border-color: #903168;
+    }
+
+    .input-box i {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a54277;
+      font-size: 14px;
+    }
+
+    .input-box input::placeholder {
+      color: #865e7b;
+    }
+
+    .terms {
+      font-size: 13px;
+      color: #865e7b;
+    }
+
+    .terms a {
+      color: #903168;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ✅ BUTTON (MORE COMPACT) */
+    .signup-btn {
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 9px;
+      border: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(135deg, #903168, #a54277);
+      color: white;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .signup-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .login-text {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 6px;
+      color: #865e7b;
+    }
+
+    .login-text a {
+      color: #903168;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ✅ MOBILE SMALLER HEIGHT */
+    @media (max-width: 768px) {
+      .signup-card {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-image {
+        height: 200px;
+        /* reduced from 250px */
+      }
+
+      .signup-form {
+        text-align: center;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <div class="signup-card">
+
+    <!-- ✅ LEFT IMAGE SECTION -->
+    <div class="signup-image">
+      <img th:src="@{/images/catelog/ComicCakeImage.jpg}" alt="Bakery Image">
+
+      <div class="brand-overlay">
+        <h1>CakyKrishna</h1>
+        <p>Delicious Till The Last Peice</p>
+      </div>
+    </div>
+
+    <!-- ✅ RIGHT SIGNUP FORM -->
+    <form class="signup-form" method="post" th:action="@{/signUp}">
+
+      <h1 class="signup-title">Create Account</h1>
+      <p class="signup-subtitle">Join our bakery family</p>
+
+      <!-- Success -->
+      <div th:if="${param.success}" class="alert alert-success">
+        Account created successfully! Please log in.
+      </div>
+
+      <!-- Error -->
+      <div th:if="${param.error}" class="alert alert-danger">
+        Registration failed. Please try again.
+      </div>
+
+      <div class="input-box">
+        <input type="text" placeholder="Username" name="username" minlength="3" maxlength="30" pattern="^[A-Za-z][A-Za-z0-9]*$" required>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="input-box">
+        <input type="email" placeholder="Email Address" name="email" required>
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Password" name="password" minlength="5" required>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Confirm Password" required>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="terms">
+        <label>
+          <input type="checkbox" required> I agree to the <a th:href="@{/TermsAndCondition}">Terms & Conditions</a>
+        </label>
+      </div>
+
+      <input type="submit" class="signup-btn" value="Sign Up">
+
+      <p class="login-text">
+        Already have an account?
+        <a th:href="@{/login}">Login</a>
+      </p>
+  </div>
+
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title>Address</title>
+    <style>
+        /* ===== GLOBAL BACKGROUND ===== */
+        body {
+            background: #f9f4f7;
+            /* Soft cream-pink */
+            color: #3d1532;
+            /* Deep wine brown */
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: #652354;
+            /* Deep wine purple */
+
+            padding: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #ede1e9 !important;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            padding: 10px 14px;
+            transition: 0.2s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #903168;
+            color: #ffffff !important;
+        }
+
+        /* ===== PAGE HEADING ===== */
+        h3.text-danger {
+            color: #652354 !important;
+            font-weight: 700;
+        }
+
+        /* ===== CART CARD ===== */
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #ede1e9;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ===== PRODUCT TITLE ===== */
+        .card .lead {
+            color: #903168 !important;
+            font-weight: 600;
+        }
+
+        /* ===== PRODUCT IMAGE ===== */
+        .card img {
+            border-radius: 10px;
+        }
+
+        /* ===== QUANTITY BOX ===== */
+        .form-control {
+            border: 1px solid #903168;
+            font-weight: 600;
+            color: #652354;
+            background: #f9f4f7;
+        }
+
+        /* ===== PRICE ===== */
+        h5.text-danger {
+            color: #652354 !important;
+            font-weight: 700;
+        }
+
+        /* ===== ICON BUTTONS ===== */
+        .btn-link {
+            color: #903168;
+            font-size: 18px;
+        }
+
+        .btn-link:hover {
+            color: #652354;
+        }
+
+        /* ===== DELETE BUTTON ===== */
+        .btn-danger {
+            background: #903168 !important;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: red;
+        }
+
+        /* ===== PROCEED TO PAY BUTTON ===== */
+        .proceed-to-pay {
+            background: linear-gradient(135deg, #903168, #652354);
+            border: none;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+        }
+
+        .proceed-to-pay:hover {
+
+            background: #652354;
+            color: white;
+        }
+
+        .view-cart .container {
+            max-width: 100%;
+            transition: none;
+        }
+
+
+
+        /* ===== EMPTY CART ===== */
+        .empty-cart {
+            max-width: 280px;
+            display: block;
+            margin: 30px auto;
+        }
+
+        .figcaption h2 {
+            text-align: center;
+            color: #652354;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart-box {
+            background: #ffffff;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .empty-cart {
+            width: 260px;
+            margin: 25px auto;
+            display: block;
+        }
+
+
+        /* ===== MOBILE OPTIMIZATION ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .card {
+                border-radius: 10px;
+            }
+
+            .proceed-to-pay {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section layout:fragment="content">
+
+<div class="container-fluid profile view-cart view-cart-right-side-bar">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 d-none d-md-block sidebar">
+            <nav>
+                <div class="sidebar-sticky">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" th:href="@{/profile}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/order}">Orders</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cart/view}">Cart</a></li>
+                        <li class="nav-item"><a class="nav-link active" th:href="@{/address}">Address</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-8">
+
+            <!-- Add Address Button -->
+            <div class="col-12 mb-3 ms-4 mt-2">
+                <a th:href="@{/address/add}" class="btn " style="background-color: #865e7b; color: #f9f4f7;">Add New Address</a>
+            </div>
+
+            <!-- Address Cards -->
+            <div class="row ms-2">
+                <div class="col-sm-6 text-black" th:each="add : ${address}">
+                    <div class="card flex-md-row mb-4 box-shadow h-md-250 mt-4 ml-4">
+                        <div class="card-body d-flex flex-column align-items-start view-cart view-cart-right-side-bar">
+                            <h3 class="mb-0 text-black">
+                                <span class="text-dark">Address Type: </span>
+                                <span th:text="${add.name}">Name</span>
+                            </h3>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">Flat No. / Building: </span>
+                                <span th:text="${add.building}">Area</span>
+                            </p>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">Area: </span>
+                                <span th:text="${add.area}">Area</span>
+                            </p>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">City: </span>
+                                <span th:text="${add.city}">City</span>
+                            </p>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">State: </span>
+                                <span th:text="${add.state}">State</span>
+                            </p>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">Pincode: </span>
+                                <span th:text="${add.pincode}">000000</span>
+                            </p>
+                            <p class="card-text mb-auto text-black">
+                                <span class="address-detail text-dark">Contact: </span>
+                                <span th:text="${add.contact}">000000</span>
+                            </p>
+
+                            <!-- Delete Address Button -->
+                            <form th:action="@{/address/delete/{id}(id=${add.id})}" method="post">
+                                <input type="submit" class="btn btn-danger btn-sm mt-2 rounded-4" value="Delete">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</section>
+</body>
+</html>

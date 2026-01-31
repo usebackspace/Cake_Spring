@@ -1,0 +1,71 @@
+.head h1 {
+    text-align: center;
+    color: #652354;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+/* Form container — glassmorphism effect */
+.container form {
+    background: rgba(236, 225, 233, 0.6);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(236, 225, 233, 0.4);
+}
+
+/* Labels */
+.form-label {
+    color: #652354;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Input fields */
+.form-control {
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #d3b9c9;
+    transition: all .3s ease;
+}
+
+/* On focus fields glow */
+.form-control:focus {
+    border-color: #903168;
+    box-shadow: 0 0 8px rgba(144, 49, 104, 0.5);
+}
+
+/* Primary button */
+.btn-primary {
+    background-color: #903168;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all .3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #a54277;
+    box-shadow: 0 6px 14px rgba(144, 49, 104, 0.3);
+}
+
+/* Secondary button */
+.btn-secondary {
+    background-color: #ece1e9;
+    color: #652354;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-weight: 600;
+    border: 1px solid #d3b9c9;
+    transition: all .3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #d3b9c9;
+    color: #47193b;
+    box-shadow: 0 4px 10px rgba(144, 49, 104, 0.2);
+}
+/* admin css end */

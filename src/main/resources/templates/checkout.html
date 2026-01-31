@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <title>Checkout</title>
+    <style>
+      /* ============================
+   ORDER SUMMARY TABLE STYLING
+=============================== */
+
+.order-summary-card {
+    border-radius: 18px !important;
+    overflow: hidden;
+}
+
+.order-summary-card .card-header {
+    background: #ffffff;
+    padding: 20px 0;
+}
+
+.order-summary-card table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+}
+
+.order-summary-card thead th {
+    font-size: 17px;
+    font-weight: 700;
+    padding-bottom: 12px;
+}
+
+.order-summary-card tbody td {
+    padding: 14px 10px !important;
+    font-size: 16px;
+}
+
+.order-summary-card tbody tr {
+    background: #faf3f7;
+    border-radius: 10px;
+}
+
+.order-summary-card tbody tr td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.order-summary-card tbody tr td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Subtotal / Total alignment */
+.order-summary-card .summary-row td {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    font-size: 17px;
+}
+
+.order-summary-card .summary-title {
+    font-weight: 700;
+    color: #903168;
+}
+
+.order-summary-card .summary-value {
+    font-weight: 700;
+    color: #652354;
+    text-align: right !important;
+}
+
+
+/* ============================
+   ADDRESS CARDS STYLING
+=============================== */
+
+.address-card {
+    background: #ffffff !important;
+    border-radius: 16px;
+    padding: 18px 20px !important;
+    border: 2px solid #903168;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.address-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.address-card h5 {
+    color: #903168;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.address-detail {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.address-detail span {
+    color: #652354;
+    font-weight: 600;
+}
+
+.proceed-btn {
+    background: #652354;      /* Pink theme */
+    color: white;
+    font-weight: 600;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;       /* Smooth rounded button */
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: 100%;
+    text-align: center;
+}
+
+.proceed-btn:hover {
+    background: #b0256a;       /* Darker hover */
+    transform: translateY(-2px);
+    color: #faf3f7;
+}
+
+.proceed-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* Address grid fix */
+@media (max-width: 992px) {
+    .address-card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .address-card {
+        padding: 16px;
+    }
+
+    .order-summary-card table {
+        font-size: 14px;
+    }
+
+    .order-summary-card tbody td {
+        padding: 10px !important;
+    }
+
+    .order-summary-card thead th {
+        font-size: 14px;
+    }
+}
+
+/* Table full responsive fix */
+@media (max-width: 576px) {
+    .order-summary-card table {
+        font-size: 13px;
+    }
+
+    .order-summary-card tbody td {
+        font-size: 13px !important;
+    }
+}
+
+/* Buttons fix for all screen sizes */
+.proceed-to-pay {
+    width: auto;
+}
+
+@media (max-width: 576px) {
+    .checkout-button {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .proceed-to-pay {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <section layout:fragment="content">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <!-- Order Summary -->
+                    <div class="card order-summary-card">
+                        <div class="card-header text-center">
+                            <h3><strong>Order Summary</strong></h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th style="color: #903168;">Cake Name</th>
+                                            <th class="text-center" style="color: #903168;">Delivery Date</th>
+                                            <th class="text-center" style="color: #903168;">Cake Price</th>
+                                            <th class="text-center" style="color: #903168;">Weight</th>
+                                            <th class="text-center" style="color: #903168;">Quantity</th>
+                                            <th class="text-right" style="color: #903168;">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="item : ${cartItems}">
+                                            <td th:text="${item.cake.name}">cake Name</td>
+                                            <td class="text-center" th:text="${#temporals.format(item.deliveryDate, 'dd-MM-yyyy')}">1</td>
+                                            <td class="text-center" th:text="'₹' + ${(item.cake.discountedPrice * item.weight / 1000)}">₹0</td>
+                                            <td class="text-center" th:text="${item.weight / 1000.0} + ' Kg'">1 Kg</td>
+                                            <td class="text-center" th:text="${item.quantity}">1</td>
+                                            <td class="text-right" 
+                                                th:text="'₹' + ${(item.cake.discountedPrice * (item.weight / 1000.0)) * item.quantity}">₹0
+                                            </td>
+                                            <!-- <td class="text-right" 
+                                                th:if="${item.quantity>3}" 
+                                                th:text="'₹' + ${((item.cake.discountedPrice * (item.weight / 1000.0)) * item.quantity)}">₹0
+                                            </td> -->
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4"></td>
+                                            <td class="text-center"><strong>Subtotal</strong></td>
+                                            <td class="text-right" th:text="'₹' + ${subtotal}">₹0</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4"></td>
+                                            <td class="text-center"><strong>Shipping</strong></td>
+                                            <td class="text-right">₹100</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="4"><i class="fa fa-barcode iconbig"></i></td>
+                                            <td class="text-center"><strong>Total</strong></td>
+                                            <td class="text-right" th:text="'₹' + ${finalPrice}">₹0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Address Button -->
+                    <div th:if="${#lists.isEmpty(addresses)}" class="mb-3 text-center">
+                        <a th:href="@{/address/add}" class="btn btn-primary">Add Address</a>
+                    </div>
+
+                    <!-- Address Selection -->
+                    <form th:action="@{/payment}" method="post" class="mt-4">
+                        <div class="row">
+                            <input type="hidden" name="userId" th:value="${currentUser.id}">
+                            <div class="col-md-4 mb-3" th:each="addr : ${addresses}">
+                                <label>
+                                    <div class="card address-card shadow-sm">
+                                        <!-- <div class="card-body">
+                                            <h5 th:text="${addr.name}">Address Type</h5>
+                                            <p class="address-detail">Flat No. / Building: <span th:text="${addr.building}">123 Street</span></p>
+                                            <p class="address-detail">Area: <span th:text="${addr.area}">123 Street</span></p>
+                                            <p class="address-detail">City: <span th:text="${addr.city}">City</span></p>
+                                            <p class="address-detail">State: <span th:text="${addr.state}">State</span></p>
+                                            <p class="address-detail">Pincode: <span th:text="${addr.pincode}">000000</span></p>
+                                            <p class="address-detail">Contact: <span th:text="${addr.contact}">000000</span></p>
+                                        </div> -->
+                                        <div class="card-body profile-form">
+                                        <h3 class="mb-3">
+                                            <input type="radio" name="selectedAddress" th:value="${addr.id}" checked required>
+                                            <span class="address-name text-dark" th:text="${addr.name}">Address Name</span>
+                                        </h3>
+                                        
+                                        <p class="address-detail">Flat No. / Building: <span th:text="${addr.building}">123 Street</span></p>
+                                        <p class="address-detail">Area: <span th:text="${addr.area}">123 Street</span></p>
+                                        <p class="address-detail">City: <span th:text="${addr.city}">City</span></p>
+                                        <p class="address-detail">State: <span th:text="${addr.state}">State</span></p>
+                                        <p class="address-detail">Pincode: <span th:text="${addr.pincode}">000000</span></p>
+                                        <p class="address-detail">Contact: <span th:text="${addr.contact}">000000</span></p>
+                                    </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Buttons -->
+                        <div class="checkout-button d-flex justify-content-between mt-4">
+                            <div>
+                                <a th:href="@{/cart/view}" class="btn proceed-to-pay proceed-btn">Back to Cart</a>
+                            </div>
+                            <div>
+                                <button type="submit" class="btn proceed-to-pay proceed-btn">Proceed to Payment</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

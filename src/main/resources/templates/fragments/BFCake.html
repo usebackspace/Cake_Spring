@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- <div id="myborder" class="container" th:fragment="BFCake">
+        <h1 id="tagline-products">Black Forest Cakes</h1>
+        <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner"> -->
+
+                <!-- Page 1 -->
+                <!-- <div class="carousel-item carousel-item-cc active">
+                    <div class="cards-wrapper cards-wrapper-cc">
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/Blackforest/BF1.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 1</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a th:href="@{/description}" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                            
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/Blackforest/BF2.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 2</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/Blackforest/BF3.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 3</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                        <div class="card scale-in">
+                            <img th:src="@{/images/catelog/categories/Blackforest/BF4.jpg}" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title">Card Title 4</h5>
+                                <p class="card-text">Some short description goes here.</p>
+                                <a href="#" class="btn btn-custom">View</a>
+                                <a href="#" class="btn btn-custom">Buy Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div> -->
+
+
+    <div class="container" th:fragment="BFCake">
+        <h1 id="tagline-products">Black Forest Cakes</h1>
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+            <div class="col" th:each="BF: ${cake}">
+                <a th:href="@{/description/{id}(id=${BF.id})}" style="text-decoration: none;">
+                    <div class="card scale-in">
+                        <img th:src="@{'/images/'+${BF.id}}" class="card-img-top"
+                            alt="CakeImage">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${BF.name}">Card Title 1</h5>
+                            <p class="card-text" th:text="${BF.smallDescription}">Some short description goes here.</p>
+                            <p>
+                                <i class="bi bi-currency-rupee" id="price" ></i><span th:text="${BF.discountedPrice}" id="price"></span>
+                                <span class="text-decoration-line-through" th:text="${BF.sellingPrice}">SellAmt</span>
+                                <span class="text-danger">(30% off)</span>
+                            </p>
+                            <a th:href="@{/description/{id}(id=${BF.id})}" class="btn btn-custom">View</a>
+                            <a th:href="@{#}" class="btn btn-custom">Buy Now</a>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

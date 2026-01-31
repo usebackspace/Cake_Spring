@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{base}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakyKrishna|Cart</title>
+</head>
+
+
+<body>
+
+  <section class="ezy__eporder4" layout:fragment="content">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      
+      <div class="card border-0 py-5 mt-4">
+        <div class="card-body text-center py-md-5">
+          <div class="ezy__eporder4-check">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <h1 class="ezy__eporder4-heading my-3">Your Order is Successful</h1>
+          <p class="ezy__eporder4-sub-heading">
+           Thank you for shopping with us. Your order is now pending and will be processed soon.
+          </p>
+          <a th:href="@{/}" class="btn ezy__eporder4-btn mt-4">Continue Buying</a>
+          <a th:href="@{/order}" class="btn ezy__eporder4-btn mt-4">View My Orders</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+
+</html>

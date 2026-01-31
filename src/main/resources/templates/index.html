@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CakyKrishna|Home</title>
+
+    <style>
+        .customer-card{
+            max-width: 300px;
+            text-align: center;
+        }
+    </style>
+    
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div id="page1">
+
+            <div th:replace="fragments/heroSection :: heroSection"></div>
+
+            <!-- <div th:replace="fragments/carousel :: carousel"></div> -->
+             <div th:replace="fragments/cardSlider :: carousel"></div>
+
+            <div th:replace="fragments/ingredients :: ingredients"></div>
+
+            <div th:replace="fragments/review :: review"></div>
+
+            <h1 id="tagline">Handpicked Cake Collections for Every Taste</h1>
+        
+            <div th:replace="fragments/category :: category"></div>
+
+        </div>
+
+    </section>
+    
+    
+</body>
+</html>

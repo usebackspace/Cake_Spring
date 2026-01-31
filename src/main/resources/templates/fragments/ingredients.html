@@ -1,0 +1,48 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div id="myrow" class="row" th:fragment="ingredients">
+            <div class="col-7">
+                <div class="container text-center">
+                    <!-- Stack the columns on mobile by making one full-width and the other half-width -->
+                    <div class="row">
+                        <div id="ingred" class="col-md-8"><img class="ingred" th:src="@{images/catelog/ingredients/piping.jpg}" alt=""></div>
+                        <div id="ingred" class="col-6 col-md-4"><img class="ingred" th:src="@{images/catelog/ingredients/sprinkles.jpg}" alt=""></div>
+                    </div>
+
+                    <!-- Columns start at 50% wide on mobile and bump up to 33.3% wide on desktop -->
+                    <div class="row">
+                        <div id="ingred" class="col-6 col-md-4"><img class="ingred" th:src="@{images/catelog/ingredients/crushes.jpg}" alt=""></div>
+                        <div id="ingred" class="col-6 col-md-4"><img class="ingred" th:src="@{images/catelog/ingredients/coco.jpg}" alt=""></div>
+                        <div id="ingred" class="col-6 col-md-4"><img class="ingred" th:src="@{images/catelog/ingredients/colors.jpg}" alt=""></div>
+                    </div>
+
+                    <!-- Columns are always 50% wide, on mobile and desktop -->
+                    <div class="row">
+                        <div id="ingred" class="col-6"><img class="ingred" th:src="@{images/catelog/ingredients/base.jpg}" alt=""></div>
+                        <div id="ingred" class="col-6"><img class="ingred" th:src="@{images/catelog/ingredients/chocolates.jpg}" alt=""></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="outer" class="col-5">
+                <div id="inner">
+                    <h1>What Makes Us Different?</h1>
+                    <h6>Ours Ingredients! We bake with love using only the finest and freshest ingredients — no
+                        preservatives, no shortcuts.
+                        Every bite of our cake brings the taste of purity, quality, and passion that sets us apart
+                    </h6>
+
+                </div>
+
+            </div>
+        </div>
+</body>
+</html>
