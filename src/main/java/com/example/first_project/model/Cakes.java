@@ -26,6 +26,7 @@ public class Cakes {
     private Integer discountedPrice;
 
     @Lob
+    @Column(name = "cake_image", columnDefinition = "LONGBLOB")
     private byte[] cakeImage;
 
     
